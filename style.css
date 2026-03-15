@@ -22,17 +22,40 @@ body {
   cursor: none;
 }
 
+body a,
+body button,
+body [role="button"],
+body input,
+body select,
+body .social-icon,
+body .theme-button,
+body .clickable {
+  cursor: none;
+}
 
 .custom-cursor {
   position: fixed;
-  width: 32px;
-  height: 32px;
-  background: url('assets/custom_cursor.png') no-repeat center center;
-  background-size: contain;
+  width: 24px;
+  height: 24px;
   pointer-events: none;
   z-index: 10000;
-  transition: transform 0.1s ease-out;
-  filter: hue-rotate(var(--cursor-hue, 0deg)); 
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--primary-color, #00CED1);
+  box-shadow: 0 0 10px var(--primary-color, #00CED1), 0 0 20px var(--primary-color, #00CED1);
+  opacity: 0.8;
+  transition: transform 0.1s ease-out, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-cursor.has-image {
+  width: 40px;
+  height: 40px;
+  background: url('assets/custom_cursor.png') no-repeat center center;
+  background-size: contain;
+  box-shadow: none;
+  border-radius: 0;
+  opacity: 1;
+  filter: hue-rotate(var(--cursor-hue, 0deg));
 }
 
 
@@ -363,13 +386,16 @@ body.car-theme {
 }
 
 
-.cursor-trail {
-  background: radial-gradient(circle, var(--primary-color) 20%, var(--secondary-color) 80%);
-  opacity: 0.8;
-  border-radius: 50%;
-  pointer-events: none;
+.cursor-trail-dot {
   position: fixed;
-  z-index: 10000;
+  pointer-events: none;
+  z-index: 9999;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color, #00CED1);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
 }
 
 

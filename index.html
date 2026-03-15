@@ -15,17 +15,42 @@
         
         .custom-cursor {
             position: fixed;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: var(--primary-color, #00CED1);
+            box-shadow: 0 0 10px var(--primary-color, #00CED1), 0 0 20px var(--primary-color, #00CED1);
+            opacity: 0.8;
+            transition: transform 0.1s ease-out, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .custom-cursor.has-image {
             width: 40px;
             height: 40px;
             background: url('assets/custom_cursor.png') no-repeat center center;
             background-size: contain;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
+            box-shadow: none;
+            border-radius: 0;
+            opacity: 1;
+            filter: hue-rotate(var(--cursor-hue, 0deg));
         }
 
-        
+
         body:not(.touch-device) {
+            cursor: none;
+        }
+
+        body:not(.touch-device) a,
+        body:not(.touch-device) button,
+        body:not(.touch-device) [role="button"],
+        body:not(.touch-device) input,
+        body:not(.touch-device) select,
+        body:not(.touch-device) .social-icon,
+        body:not(.touch-device) .theme-button,
+        body:not(.touch-device) .clickable {
             cursor: none;
         }
 
@@ -626,20 +651,17 @@
         }
 
         
-        .cursor-trail {
+        .cursor-trail-dot {
             position: fixed;
             pointer-events: none;
-            z-index: 9999;
-        }
-
-        .cursor-trail-dot {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background-color: rgba(255, 255, 255, 0.8);
+            z-index: 9998;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color, #00CED1);
             border-radius: 50%;
+            opacity: 0;
             transform: translate(-50%, -50%);
-            transition: opacity 0.3s ease;
+            transition: none;
         }
 
         

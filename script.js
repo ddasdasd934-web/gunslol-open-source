@@ -53,13 +53,56 @@ document.addEventListener('DOMContentLoaded', () => {
   const socialIcons = document.querySelectorAll('.social-icon');
   const badges = document.querySelectorAll('.badge');
 
-  
+
   const cursor = document.querySelector('.custom-cursor');
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
+  // Check if custom cursor image exists, if so use it; otherwise use CSS fallback
+  const cursorImg = new Image();
+  cursorImg.onload = function() {
+    cursor.classList.add('has-image');
+  };
+  cursorImg.src = 'assets/custom_cursor.png';
+
+  // Cursor trail implementation
+  const TRAIL_LENGTH = 12;
+  const trailDots = [];
+
+  function createTrailDots() {
+    for (let i = 0; i < TRAIL_LENGTH; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'cursor-trail-dot';
+      document.body.appendChild(dot);
+      trailDots.push({ el: dot, x: 0, y: 0 });
+    }
+  }
+
+  let mouseX = 0, mouseY = 0;
+  let trailActive = false;
+
+  function animateTrail() {
+    if (!trailActive) return;
+    let prevX = mouseX, prevY = mouseY;
+    for (let i = 0; i < trailDots.length; i++) {
+      const dot = trailDots[i];
+      const dx = prevX - dot.x;
+      const dy = prevY - dot.y;
+      dot.x += dx * 0.35;
+      dot.y += dy * 0.35;
+      dot.el.style.left = dot.x + 'px';
+      dot.el.style.top = dot.y + 'px';
+      dot.el.style.opacity = (1 - i / trailDots.length) * 0.6;
+      const scale = 1 - (i / trailDots.length) * 0.5;
+      dot.el.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+      prevX = dot.x;
+      prevY = dot.y;
+    }
+    requestAnimationFrame(animateTrail);
+  }
+
   if (isTouchDevice) {
     document.body.classList.add('touch-device');
-    
+
     document.addEventListener('touchstart', (e) => {
       const touch = e.touches[0];
       cursor.style.left = touch.clientX + 'px';
@@ -75,11 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('touchend', () => {
-      cursor.style.display = 'none'; 
+      cursor.style.display = 'none';
     });
   } else {
 
     document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
       cursor.style.left = e.clientX + 'px';
       cursor.style.top = e.clientY + 'px';
       cursor.style.display = 'block';
@@ -91,6 +136,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('mouseup', () => {
       cursor.style.transform = 'scale(1) translate(-50%, -50%)';
+    });
+
+    // Grow cursor on hover over interactive elements
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a, button, [role="button"], .social-icon, .theme-button, .clickable, input, select')) {
+        cursor.style.transform = 'scale(1.5) translate(-33%, -33%)';
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('a, button, [role="button"], .social-icon, .theme-button, .clickable, input, select')) {
+        cursor.style.transform = 'scale(1) translate(-50%, -50%)';
+      }
     });
   }
 
@@ -154,16 +211,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }}
     );
     if (!isTouchDevice) {
-      try {
-        new cursorTrailEffect({
-          length: 10,
-          size: 8,
-          speed: 0.2
-        });
-        console.log("Cursor trail initialized");
-      } catch (err) {
-        console.error("Failed to initialize cursor trail effect:", err);
-      }
+      createTrailDots();
+      trailActive = true;
+      animateTrail();
     }
     typeWriterName();
     typeWriterBio();
@@ -184,18 +234,6 @@ document.addEventListener('DOMContentLoaded', () => {
         profileContainer.classList.add('orbit');
       }}
     );
-    if (!isTouchDevice) {
-      try {
-        new cursorTrailEffect({
-          length: 10,
-          size: 8,
-          speed: 0.2
-        });
-        console.log("Cursor trail initialized");
-      } catch (err) {
-        console.error("Failed to initialize cursor trail effect:", err);
-      }
-    }
     typeWriterName();
     typeWriterBio();
   });
